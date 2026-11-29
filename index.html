@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free Etsy seller fee and profit calculator. Calculate Etsy transaction fees, payment processing, listing costs and your real profit before selling.">
+<meta name="keywords" content="Etsy fee calculator, Etsy profit calculator, Etsy seller fees, Etsy pricing calculator">
+<meta name="theme-color" content="#f8f5ef">
+<title>Free Etsy Fee & Profit Calculator</title>
+<style>
+:root {
+  --bg:#f8f5ef;
+  --card:#fff;
+  --ink:#24231f;
+  --muted:#77736c;
+  --accent:#e56b45;
+  --line:#e9e3da;
+  --green:#23845d;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+header{
+ padding:24px 7%;display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid var(--line);
+}
+.logo{font-size:20px;font-weight:800;letter-spacing:-.7px}
+.logo span{color:var(--accent)}
+.tag{font-size:12px;color:var(--muted)}
+main{max-width:1100px;margin:55px auto;padding:0 22px}
+.hero{text-align:center;margin-bottom:38px}
+.eyebrow{
+ color:var(--accent);font-size:12px;font-weight:800;
+ text-transform:uppercase;letter-spacing:2px;
+}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-2px;margin:12px 0}
+.hero p{color:var(--muted);line-height:1.6;max-width:650px;margin:auto}
+.layout{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:16px;padding:27px;
+ box-shadow:0 8px 30px rgba(50,40,20,.035);
+}
+h2{font-size:19px;margin:0 0 23px}
+label{display:block;font-size:13px;font-weight:650;margin:15px 0 7px}
+input,select{
+ width:100%;padding:13px;border:1px solid var(--line);
+ border-radius:9px;background:#fff;font-size:15px;color:var(--ink);
+}
+input:focus,select:focus{outline:2px solid #e8a58f;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+small,.hint{font-size:11px;color:var(--muted);line-height:1.5}
+.toggle{
+ display:flex;align-items:center;gap:10px;margin-top:15px;
+ font-size:13px;color:var(--ink);
+}
+.toggle input{width:auto}
+.results{background:#292820;color:#fff}
+.results h2{color:white}
+.result-label{font-size:12px;color:#c4c0b6}
+.profit{
+ font-size:43px;font-weight:800;letter-spacing:-2px;
+ margin:8px 0 4px;color:#9be0b6;
+}
+.result-row{
+ display:flex;justify-content:space-between;gap:12px;
+ padding:13px 0;border-bottom:1px solid #48463f;
+ font-size:13px;
+}
+.result-row span:first-child{color:#c4c0b6}
+.result-row strong{text-align:right}
+.total{
+ margin-top:22px;padding:16px;background:#39372e;border-radius:10px;
+}
+.total div{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}
+.disclaimer{font-size:11px;color:#bcb8af;line-height:1.6;margin-top:20px}
+.badge{
+ display:inline-block;background:#f9eee8;color:#bd5736;
+ padding:6px 10px;border-radius:30px;font-size:11px;font-weight:700;
+}
+footer{
+ max-width:1100px;margin:35px auto;padding:25px 22px 45px;
+ color:var(--muted);font-size:12px;line-height:1.7;
+}
+footer a{color:var(--accent)}
+button{
+ background:var(--accent);color:white;border:0;border-radius:9px;
+ padding:12px 16px;font-weight:700;cursor:pointer;margin-top:17px;
+}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}
+ header{padding:20px}
+ main{margin:35px auto}
+ .card{padding:21px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">Seller<span>Margin</span></div>
+ <div class="tag">Free Etsy seller tools</div>
+</header>
+
+<main>
+ <section class="hero">
+  <div class="eyebrow">Free seller tool</div>
+  <h1>Know your profit before you sell.</h1>
+  <p>Calculate Etsy fees, payment processing costs and your actual profit. Make smarter pricing decisions with a free Etsy profit calculator.</p>
+ </section>
+
+ <div class="layout">
+  <section class="card">
+   <h2>Your product and costs</h2>
+
+   <label for="country">Seller bank account country</label>
+   <select id="country">
+    <option value="br">Brazil</option>
+    <option value="us">United States</option>
+    <option value="custom">Custom fee rate</option>
+   </select>
+
+   <div class="grid">
+    <div>
+     <label for="price">Product selling price ($)</label>
+     <input id="price" type="number" min="0" step=".01" value="25">
+    </div>
+    <div>
+     <label for="shipping">Shipping charged ($)</label>
+     <input id="shipping" type="number" min="0" step=".01" value="5">
+    </div>
+    <div>
+     <label for="orderQuantity">Quantity sold</label>
+     <input id="orderQuantity" type="number" min="1" step="1" value="1">
+    </div>
+    <div>
+     <label for="materials">Product/material cost per item ($)</label>
+     <input id="materials" type="number" min="0" step=".01" value="6">
+    </div>
+    <div>
+     <label for="shippingCost">Your shipping cost ($)</label>
+     <input id="shippingCost" type="number" min="0" step=".01" value="3">
+    </div>
+    <div>
+     <label for="packaging">Packaging and other costs ($)</label>
+     <input id="packaging" type="number" min="0" step=".01" value="1">
+    </div>
+    <div>
+     <label for="listingFee">Listing fee per item ($)</label>
+     <input id="listingFee" type="number" min="0" step=".01" value=".20">
+    </div>
+   </div>
+
+   <label for="processingRate">Payment processing percentage (%)</label>
+   <input id="processingRate" type="number" min="0" max="100" step=".1" value="6.5">
+
+   <label for="processingFixed">Payment processing fixed fee ($)</label>
+   <input id="processingFixed" type="number" min="0" step=".01" value=".30">
+
+   <div class="toggle">
+    <input type="checkbox" id="remainingStock">
+    <label for="remainingStock" style="margin:0">Stock remains after sale (automatic renewal)</label>
+   </div>
+
+   <div class="toggle">
+    <input type="checkbox" id="currency">
+    <label for="currency" style="margin:0">Apply 2.5% currency conversion fee</label>
+   </div>
+
+   <div class="toggle">
+    <input type="checkbox" id="offsite">
+    <label for="offsite" style="margin:0">This order came from Etsy Offsite Ads</label>
+   </div>
+
+   <div id="adsOptions" hidden>
+    <label for="adsRate">Offsite Ads rate</label>
+    <select id="adsRate">
+     <option value="15">15% (standard)</option>
+     <option value="12">12% (eligible sellers)</option>
+    </select>
+    <p id="adsEligibilityNote" class="disclaimer" style="margin-top:8px">
+      Etsy bases this rate on your shop revenue over any consecutive 365-day period.
+      Below $10,000 USD: 15%, with the option to opt out.
+      At $10,000 USD or more: 12%, with mandatory participation.
+      The Offsite Ads fee is capped at $100 USD per order.
+    </p>
+   </div>
+
+   <button id="reset" type="button">Reset calculator</button>
+  </section>
+
+  <section class="card results">
+   <span class="badge">LIVE CALCULATION</span>
+   <h2 style="margin-top:20px">Your estimated profit</h2>
+   <div class="result-label">Net profit per order</div>
+   <div class="profit" id="profit">$0.00</div>
+   <div class="result-label" id="margin">0% profit margin</div>
+
+   <div class="total">
+    <div><span>Customer pays</span><strong id="revenue">$0.00</strong></div>
+    <div><span>Total Etsy fees</span><strong id="fees">$0.00</strong></div>
+    <div><span>Your business costs</span><strong id="costs">$0.00</strong></div>
+   </div>
+
+   <div class="result-row"><span>Transaction fee (6.5%)</span><strong id="transaction">$0.00</strong></div>
+   <div class="result-row"><span>Payment processing</span><strong id="processing">$0.00</strong></div>
+   <div class="result-row"><span>Listing and quantity fees</span><strong id="listing">$0.00</strong></div>
+   <div class="result-row"><span>Currency conversion</span><strong id="conversion">$0.00</strong></div>
+   <div class="result-row"><span>Offsite Ads</span><strong id="ads">$0.00</strong></div>
+   <div class="result-row"><span>Profit per order</span><strong id="net">$0.00</strong></div>
+
+   
+   <div class="total" style="margin-top:25px">
+    <h2 style="color:white;margin-bottom:8px">Your pricing strategy</h2>
+    <p class="disclaimer">Suggested product price per item, based on your current costs and fee settings.</p>
+    <div><span>Break-even price</span><strong id="priceBreakEven">--</strong></div>
+    <div><span>20% profit margin</span><strong id="price20">--</strong></div>
+    <div><span>30% profit margin</span><strong id="price30">--</strong></div>
+    <div><span>40% profit margin</span><strong id="price40">--</strong></div>
+    <div style="border-top:1px solid #625f55;margin-top:12px;padding-top:12px">
+     <span>Recommended price (30%)</span>
+     <strong id="priceRecommended" style="color:#9be0b6">--</strong>
+    </div>
+   </div>
+
+   <button id="downloadReport" type="button">
+    Download Profit Report (CSV)
+   </button>
+
+   <p class="disclaimer">
+    Estimates in USD. Transaction fees apply to the order total, including shipping.
+    Payment processing normally applies to item price, shipping and applicable sales tax.
+    This calculator excludes sales tax from its processing fee calculation, so actual
+    processing fees may be higher. Listing fees include the original listing and
+    additional quantities entered. VAT on seller fees, deposit fees, refunds,
+    shipping labels and other exceptional charges are excluded. Actual fees depend
+    on your account, order and applicable Etsy policies.
+   </p>
+  </section>
+ </div>
+</main>
+
+<footer>
+ <strong>About SellerMargin</strong>
+ <p>A free independent Etsy seller calculator. This tool is not affiliated with or endorsed by Etsy, Inc. Etsy fee policies can change. Always verify fees in your Etsy Payment account.</p>
+ <p>Fee references:
+ <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" target="_blank" rel="noopener">Etsy fees and taxes</a> ·
+ <a href="https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy" target="_blank" rel="noopener">Payment processing fees</a>
+ </p>
+ <p>© <span id="year"></span> SellerMargin. Independent seller tool.</p>
+</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const money = n => '$' + n.toFixed(2);
+const number = id => Math.max(0, Number($(id).value) || 0);
+
+function countryChanged(){
+ const country = $('country').value;
+ if(country === 'br'){
+  $('processingRate').value = 6.5;
+  $('processingFixed').value = .30;
+  $('processingRate').readOnly = true;
+  $('processingFixed').readOnly = true;
+ }else if(country === 'us'){
+  $('processingRate').value = 3;
+  $('processingFixed').value = .25;
+  $('processingRate').readOnly = true;
+  $('processingFixed').readOnly = true;
+ }else{
+  $('processingRate').readOnly = false;
+  $('processingFixed').readOnly = false;
+ }
+ calculate();
+}
+
+
+function suggestedUnitPrice(targetMargin){
+ const q = Math.max(1, Math.floor(number('orderQuantity')));
+ const shipping = number('shipping');
+ const businessCosts = number('materials') * q
+   + number('shippingCost') + number('packaging');
+
+ const listingFee = number('listingFee') * q
+   + ($('remainingStock').checked ? number('listingFee') : 0);
+
+ function marginAt(unitPrice){
+   const revenue = unitPrice * q + shipping;
+   if(revenue <= 0) return -Infinity;
+
+   const transaction = revenue * .065;
+   const processing = revenue * number('processingRate') / 100
+     + number('processingFixed');
+   const conversion = $('currency').checked ? revenue * .025 : 0;
+   const ads = $('offsite').checked
+     ? Math.min(revenue * number('adsRate') / 100, 100) : 0;
+
+   const fees = transaction + processing + conversion + ads + listingFee;
+   return (revenue - fees - businessCosts) / revenue;
+ }
+
+ let low = 0;
+ let high = 1;
+
+ while(marginAt(high) < targetMargin && high < 10000000){
+   high *= 2;
+ }
+
+ if(marginAt(high) < targetMargin) return null;
+
+ for(let i = 0; i < 80; i++){
+   const mid = (low + high) / 2;
+   if(marginAt(mid) >= targetMargin){
+     high = mid;
+   } else {
+     low = mid;
+   }
+ }
+
+ return high;
+}
+function updatePriceTargets(){
+ const targets = [
+  ['priceBreakEven', 0],
+  ['price20', .20],
+  ['price30', .30],
+  ['price40', .40],
+  ['priceRecommended', .30]
+ ];
+
+ targets.forEach(([id, margin])=>{
+  const price = suggestedUnitPrice(margin);
+  $(id).textContent = price === null
+    ? 'Not achievable'
+    : money(price);
+ });
+}
+
+function calculate(){
+ const price = number('price');
+ const shipping = number('shipping');
+ const orderQuantity = Math.max(1, Math.floor(number('orderQuantity')));
+ const revenue = price * orderQuantity + shipping;
+ const materials = number('materials') * orderQuantity;
+ const shippingCost = number('shippingCost');
+ const packaging = number('packaging');
+
+ const baseListingFee = number('listingFee');
+ const additionalQuantityFees = Math.max(0, orderQuantity - 1) * baseListingFee;
+ const renewalFee = $('remainingStock').checked ? baseListingFee : 0;
+ const listing = baseListingFee + additionalQuantityFees + renewalFee;
+
+ const transaction = revenue * .065;
+ const processing = revenue * number('processingRate') / 100
+                  + number('processingFixed');
+ const conversion = $('currency').checked ? revenue * .025 : 0;
+ const ads = $('offsite').checked
+   ? Math.min(revenue * number('adsRate') / 100, 100) : 0;
+
+ const fees = transaction + processing + listing + conversion + ads;
+ const costs = materials + shippingCost + packaging;
+ const profit = revenue - fees - costs;
+ const margin = revenue > 0 ? profit / revenue * 100 : 0;
+
+ $('profit').textContent = money(profit);
+ $('profit').style.color = profit >= 0 ? '#9be0b6' : '#ff998b';
+ $('margin').textContent = margin.toFixed(1) + '% profit margin';
+ $('revenue').textContent = money(revenue);
+ $('fees').textContent = money(fees);
+ $('costs').textContent = money(costs);
+ $('transaction').textContent = money(transaction);
+ $('processing').textContent = money(processing);
+ $('listing').textContent = money(listing);
+ $('conversion').textContent = money(conversion);
+ $('ads').textContent = money(ads);
+ $('net').textContent = money(profit);
+ updatePriceTargets();
+}
+
+document.querySelectorAll('input,select').forEach(el=>{
+ el.addEventListener('input',calculate);
+ el.addEventListener('change',calculate);
+});
+
+$('country').addEventListener('change',countryChanged);
+$('offsite').addEventListener('change',()=>{
+ $('adsOptions').hidden = !$('offsite').checked;
+ calculate();
+});
+
+$('reset').addEventListener('click',()=>{
+ $('country').value='br';
+ $('price').value=25;
+ $('shipping').value=5;
+ $('orderQuantity').value=1;
+ $('materials').value=6;
+ $('shippingCost').value=3;
+ $('packaging').value=1;
+ $('listingFee').value=.20;
+ $('remainingStock').checked=false;
+ $('currency').checked=false;
+ $('offsite').checked=false;
+ $('adsRate').value=15;
+ $('adsOptions').hidden=true;
+ countryChanged();
+});
+
+
+function downloadReport(){
+ const rows = [
+  ['Category','Metric','Value'],
+  ['Inputs','Seller country',$('country').selectedOptions[0].text],
+  ['Inputs','Product price USD',$('price').value],
+  ['Inputs','Shipping charged USD',$('shipping').value],
+  ['Inputs','Quantity sold',$('orderQuantity').value],
+  ['Inputs','Materials per item USD',$('materials').value],
+  ['Inputs','Shipping cost USD',$('shippingCost').value],
+  ['Inputs','Packaging USD',$('packaging').value],
+  ['Inputs','Listing fee USD',$('listingFee').value],
+  ['Inputs','Automatic renewal',$('remainingStock').checked ? 'Yes' : 'No'],
+  ['Inputs','Processing rate',$('processingRate').value],
+  ['Inputs','Processing fixed fee',$('processingFixed').value],
+  ['Inputs','Currency conversion',$('currency').checked ? 'Yes' : 'No'],
+  ['Inputs','Offsite Ads',$('offsite').checked ? 'Yes' : 'No'],
+  ['Results','Customer revenue',$('revenue').textContent],
+  ['Results','Total Etsy fees',$('fees').textContent],
+  ['Results','Business costs',$('costs').textContent],
+  ['Fees','Transaction fee',$('transaction').textContent],
+  ['Fees','Payment processing',$('processing').textContent],
+  ['Fees','Listing fees',$('listing').textContent],
+  ['Fees','Currency conversion fee',$('conversion').textContent],
+  ['Fees','Offsite Ads fee',$('ads').textContent],
+  ['Results','Net profit',$('profit').textContent],
+  ['Results','Profit margin',$('margin').textContent],
+  ['Pricing','Break-even price',$('priceBreakEven').textContent],
+  ['Pricing','20% target price',$('price20').textContent],
+  ['Pricing','30% target price',$('price30').textContent],
+  ['Pricing','40% target price',$('price40').textContent],
+  ['Pricing','Recommended price',$('priceRecommended').textContent]
+ ];
+
+ const csv = rows.map(row =>
+  row.map(value => '"' + String(value).replace(/"/g, '""') + '"').join(',')
+ ).join('\r\n');
+
+ const blob = new Blob(['\uFEFF' + csv], {
+  type: 'text/csv;charset=utf-8'
+ });
+
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement('a');
+ link.href = url;
+ link.download = 'sellermargin-profit-report.csv';
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+$('downloadReport').addEventListener('click', downloadReport);
+
+$('year').textContent=new Date().getFullYear();
+countryChanged();
+</script>
+</body>
+</html>
