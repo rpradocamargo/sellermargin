@@ -110,6 +110,33 @@ button{
 }
 .affiliate-card .affiliate-disclosure{font-size:11px;margin-bottom:0}
 
+
+/* Responsive desktop and tablet layout */
+@media (min-width: 901px) {
+  main {
+    width: 100%;
+    max-width: min(96vw, 1680px);
+    margin: clamp(35px, 4vw, 64px) auto;
+    padding-left: clamp(22px, 2vw, 36px);
+    padding-right: clamp(22px, 2vw, 36px);
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: clamp(22px, 2vw, 36px);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  main {
+    max-width: 96vw;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
