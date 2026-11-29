@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sellermargin-do5.pages.dev/sitemap.xml
