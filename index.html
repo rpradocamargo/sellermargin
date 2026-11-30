@@ -137,6 +137,85 @@ button{
   }
 }
 
+
+/* Unified affiliate recommendations */
+.affiliate-grid {
+  width: 100%;
+  max-width: min(96vw, 1680px);
+  margin: 40px auto;
+  padding: 0 clamp(16px, 2vw, 36px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  box-sizing: border-box;
+}
+
+.affiliate-card {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid #e9e3da;
+  border-radius: 16px;
+}
+
+.affiliate-card h2 {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.affiliate-card p {
+  color: #77736c;
+  line-height: 1.7;
+}
+
+.affiliate-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #e56b45 !important;
+  margin: 0 0 10px;
+}
+
+.affiliate-card a {
+  display: inline-block;
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+#erank-affiliate a {
+  background: #e56b45;
+  color: white;
+}
+
+#printful-recommendation a {
+  background: #24231f;
+  color: white;
+}
+
+.affiliate-disclosure {
+  font-size: 12px;
+  margin: 15px 0 0;
+}
+
+@media (max-width: 760px) {
+  .affiliate-grid {
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 100%;
+    padding: 0 16px;
+    gap: 16px;
+  }
+
+  .affiliate-card {
+    padding: 22px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -282,6 +361,7 @@ button{
   </section>
  </div>
 
+<section class="affiliate-grid" aria-label="Recommended seller tools">
 <section class="affiliate-card" id="erank-affiliate">
  <h2>Improve your Etsy shop with eRank</h2>
  <p>Research Etsy keywords, review your listings and explore marketplace trends with eRank's seller tools.</p>
@@ -293,6 +373,25 @@ button{
   Affiliate disclosure: SellerMargin may earn a commission if you subscribe
   to an eligible eRank plan through this link.
  </p>
+</section>
+<section class="affiliate-card" id="printful-recommendation">
+  <div class="affiliate-card-content">
+    <p class="affiliate-label">PRINT-ON-DEMAND</p>
+    <h2>Create products without managing inventory</h2>
+    <p>
+      Explore print-on-demand products for your Etsy shop. Printful handles product production and fulfillment, helping you test designs without buying inventory upfront.
+    </p>
+    <a href="https://www.printful.com/a/15971900:f2bf7cf6f"
+       target="_blank"
+       rel="sponsored nofollow noopener"
+       class="affiliate-button printful-button">
+       Explore Printful
+    </a>
+    <p class="affiliate-disclosure">
+      Affiliate disclosure: SellerMargin may earn a commission if you sign up or purchase through this link, at no additional cost to you.
+    </p>
+  </div>
+</div></section>
 </section>
 
 </main>
@@ -520,23 +619,6 @@ $('year').textContent=new Date().getFullYear();
 countryChanged();
 </script>
 
-<section id="printful-recommendation" style="max-width:1100px;margin:40px auto 30px;padding:0 20px;">
-  <div style="background:#fff;border:1px solid #e9e3da;border-radius:16px;padding:26px;">
-    <div style="font-size:12px;font-weight:800;letter-spacing:1px;color:#e56b45;margin-bottom:10px;">PRINT-ON-DEMAND</div>
-    <h2 style="margin:0 0 12px;font-size:24px;">Create products without managing inventory</h2>
-    <p style="color:#77736c;line-height:1.7;margin:0 0 16px;">
-      Explore print-on-demand products for your Etsy shop. Printful handles product production and fulfillment, helping you test designs without buying inventory upfront.
-    </p>
-    <a href="https://www.printful.com/a/15971900:f2bf7cf6f"
-       target="_blank"
-       rel="sponsored nofollow noopener"
-       style="display:inline-block;background:#24231f;color:#fff;text-decoration:none;padding:13px 20px;border-radius:9px;font-weight:700;">
-       Explore Printful
-    </a>
-    <p style="font-size:12px;color:#77736c;line-height:1.6;margin:15px 0 0;">
-      Affiliate disclosure: SellerMargin may earn a commission if you sign up or purchase through this link, at no additional cost to you.
-    </p>
-  </div>
-</section>
+
 \n</body>
 </html>
