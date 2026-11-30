@@ -216,6 +216,47 @@ button{
   }
 }
 
+
+/* Affiliate card button alignment */
+.affiliate-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.affiliate-card h2 {
+  min-height: 2.7em;
+}
+
+.affiliate-card > p:not(.affiliate-disclosure):not(.affiliate-label) {
+  min-height: 3.4em;
+}
+
+.affiliate-card a {
+  box-sizing: border-box;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+.affiliate-disclosure {
+  margin-top: auto !important;
+  padding-top: 18px;
+}
+
+@media (max-width: 760px) {
+  .affiliate-card h2,
+  .affiliate-card > p:not(.affiliate-disclosure):not(.affiliate-label) {
+    min-height: 0;
+  }
+
+  .affiliate-disclosure {
+    margin-top: 0 !important;
+  }
+}
+
 </style>
 </head>
 <body>
