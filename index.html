@@ -295,6 +295,112 @@ footer {
   }
 }
 
+
+/* Final layout placement correction */
+@media (min-width: 1001px) {
+  main {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.55fr) minmax(340px, 0.65fr) !important;
+    grid-template-rows: auto auto auto !important;
+    align-items: start !important;
+    column-gap: 16px !important;
+    row-gap: 12px !important;
+    width: 100% !important;
+    max-width: 1800px !important;
+    margin-inline: auto !important;
+  }
+
+  main > .hero {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 24px !important;
+    margin: 0 !important;
+    padding: 0 0 8px !important;
+  }
+
+  main > .hero h1,
+  main > .hero h2 {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  main > .hero p {
+    white-space: nowrap !important;
+    text-align: right !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  main > .layout {
+    display: contents !important;
+  }
+
+  main > .layout > section.card:not(.results) {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  main > .layout > section.results {
+    grid-column: 2 !important;
+    grid-row: 2 / 4 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    align-self: start !important;
+  }
+
+  main > .affiliate-grid {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    align-self: start !important;
+  }
+
+  main > .affiliate-grid .affiliate-card {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  main > footer {
+    grid-column: 1 / -1 !important;
+    grid-row: 4 !important;
+    margin-top: 20px !important;
+  }
+}
+
+@media (max-width: 1000px) {
+  main {
+    display: block !important;
+  }
+
+  main > .layout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  main > .affiliate-grid {
+    margin-top: 16px !important;
+  }
+
+  main > .hero {
+    display: block !important;
+  }
+
+  main > .hero h1,
+  main > .hero h2,
+  main > .hero p {
+    white-space: normal !important;
+    text-align: left !important;
+  }
+}
+
 </style>
 </head>
 <body>
