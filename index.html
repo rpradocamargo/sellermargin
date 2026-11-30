@@ -190,6 +190,111 @@ footer a{color:#111}
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 
+
+/* Structural viewport and affiliate layout correction */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+main, header, footer, section, article, .layout,
+.container, .affiliate-section, .affiliate-grid {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.layout {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  align-items: start;
+  gap: 16px;
+}
+
+.layout > * {
+  min-width: 0;
+}
+
+.layout input, .layout select, .layout button {
+  max-width: 100%;
+}
+
+.layout aside, .layout .results, .layout .result-panel {
+  width: 100%;
+  min-width: 0;
+}
+
+.affiliate-section, .affiliate-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.affiliate-section > *, .affiliate-grid > * {
+  min-width: 0;
+  width: 100%;
+}
+
+.affiliate-section h2, .affiliate-section h3,
+.affiliate-grid h2, .affiliate-grid h3 {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.affiliate-section p, .affiliate-grid p {
+  overflow-wrap: break-word;
+}
+
+.affiliate-section a, .affiliate-grid a {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+footer {
+  width: 100%;
+  margin-top: 40px;
+}
+
+@media (min-width: 1000px) {
+  main {
+    padding-left: clamp(24px, 3vw, 64px);
+    padding-right: clamp(24px, 3vw, 64px);
+  }
+}
+
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .affiliate-section, .affiliate-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .layout {
+    gap: 12px;
+  }
+}
+
 </style>
 </head>
 <body>
